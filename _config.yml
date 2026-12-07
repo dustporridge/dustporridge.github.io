@@ -3,20 +3,20 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: 1294117457 的博客
+title: DustP 的博客
 subtitle: '记录技术、踩坑与思考'
 description: '一个使用 Hexo + GitHub Pages 搭建的个人博客'
 keywords:
   - Hexo
   - GitHub Pages
   - 前端
-author: 1294117457
+author: DustP
 language: zh-CN
 timezone: Asia/Shanghai
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://1294117457.github.io
+url: https://dustporridge.github.io
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:
@@ -107,7 +107,7 @@ theme: landscape
 deploy:
   type: github
   # 部署由 GitHub Actions 完成，此处保留配置备用
-  repo: 1294117457/1294117457.github.io
+  repo: dustporridge/dustporridge.github.io
   branch: gh-pages
   message: 'deploy: {{ timestamp }}'
 

@@ -5,7 +5,7 @@ date: 2026-12-07 15:30:00
 
 ## 关于我
 
-你好，我是 **1294117457**，一名开发者。
+你好，我是 **DustP**，一名开发者。
 
 这个博客使用 [Hexo](https://hexo.io/) 编写，并通过 GitHub Actions 自动部署到 GitHub Pages。
 
@@ -17,4 +17,4 @@ date: 2026-12-07 15:30:00
 
 ## 联系方式
 
-- GitHub：[https://github.com/1294117457](https://github.com/1294117457)
+- GitHub：[https://github.com/dustporridge](https://github.com/dustporridge)
