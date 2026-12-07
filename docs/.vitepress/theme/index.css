@@ -40,9 +40,14 @@
   border-color: var(--vp-c-brand-1);
 }
 
-/* 代码块标题栏（vitepress 会在 <pre> 前加 .lang） */
+/* 代码块标题栏
+   VitePress 2.x 移除了 .vp-code class，改用 .shiki 选择器 */
 .vp-code-group .tabs {
   background-color: var(--vp-c-bg-soft);
+}
+
+.vp-code-group pre.shiki {
+  border-radius: 8px;
 }
 
 /* 表格更紧凑 */
