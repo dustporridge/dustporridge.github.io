@@ -1,4 +1,11 @@
-# 手动部署步骤
+---
+title: 手动部署步骤
+date: 2026-12-07 16:00:00
+permalink: /k8s/MANUAL/
+tags:
+  - Kubernetes
+  - 运维
+---
 
 > 在 `/home/project/k8s/` 目录下，**不跑 `deploy.sh`**，手动一行行执行。
 > 适合：debug、定制组件、自动化脚本要拆解步骤。

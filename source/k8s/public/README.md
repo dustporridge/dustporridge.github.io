@@ -1,4 +1,11 @@
-# kubeadm 部署配置（参数化模板）
+---
+title: kubeadm 部署配置（参数化模板）
+date: 2026-12-07 16:00:00
+permalink: /k8s/README/
+tags:
+  - Kubernetes
+  - 运维
+---
 
 > 适用于：单节点 / 多节点 kubeadm 集群，支持 Tailscale 内网，可在新服务器上一键复用。
 > 部署目标路径：`/home/project/k8s/`
@@ -14,11 +21,14 @@ k8s/
 │   ├── reset.sh                #   一键重置
 │   ├── README.md               #   本文件
 │   ├── MANUAL.md               #   手动部署步骤（不走脚本也能照做）
+│   ├── WORKER.md               #   Worker 节点加入步骤
+│   ├── OVERVIEW.md             #   集群现状与规划
 │   └── .gitignore              #   忽略渲染产物
 ├── kubernetes/
 │   └── kubeadm-config.yaml     # kubeadm init 配置
 ├── containerd/
-│   └── config.toml             # containerd 配置（含 pause 镜像、cgroup driver）
+│   ├── config.toml             # containerd 配置（含 pause 镜像、cgroup driver）
+│   └── acr-auth.toml           # ACR 私有仓库认证模板
 └── manifests/                   # 所有 kubectl apply 的 K8s 资源清单
     ├── flannel-tailscale.yaml   #   Flannel CNI（可选 tailscale0/eth0 接口）
     ├── local-path-provisioner.yaml  # 节点本地盘 StorageClass（local-path）

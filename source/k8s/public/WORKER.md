@@ -1,4 +1,11 @@
-# Worker 节点加入步骤
+---
+title: Worker 节点加入步骤
+date: 2026-12-07 16:00:00
+permalink: /k8s/WORKER/
+tags:
+  - Kubernetes
+  - 运维
+---
 
 > 把当前节点作为 **worker** 加入已有 kubeadm 集群。
 > 前提：主节点已经跑过 `deploy.sh` 并正常 Ready。
@@ -52,7 +59,7 @@ ping 通再继续。
 
 ## 2. containerd
 
-与主节点完全相同，按 [MANUAL.md 第 2 节](./MANUAL.md#2-containerd) 执行（下载 + 配置 + 验证）。
+与主节点完全相同，按 [MANUAL.md 第 2 节](/k8s/MANUAL/#2-containerd) 执行（下载 + 配置 + 验证）。
 
 worker 也需要本仓库和 `public.env`（至少 `ACR_*` 和 `PAUSE_VERSION` 要填对），否则：
 - 默认配置的 sandbox 是 `registry.k8s.io/pause`，国内拉不到，Pod 卡在 `ContainerCreating`

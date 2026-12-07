@@ -35,12 +35,12 @@ i18n_dir: :lang
 skip_render:
   # k8s 目录下的配置/脚本文件原样输出，不经过渲染
   # （kubeadm-config.yaml 含多个 YAML 文档，渲染器无法解析）
-  - 'k8s/**/*.yaml'
-  - 'k8s/**/*.yml'
-  - 'k8s/**/*.toml'
-  - 'k8s/**/*.sh'
-  - 'k8s/**/*.env'
-  - 'k8s/**/*.txt'
+  - 'k8s/manifests/**'
+  - 'k8s/containerd/**'
+  - 'k8s/kubernetes/**'
+  - 'k8s/public/*.sh'
+  - 'k8s/public/*.env'
+  - 'k8s/public/*.env.example'
   # Sveltia CMS 后台，原样输出到 /admin/
   - 'admin/**'
 

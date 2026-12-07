@@ -1,0 +1,35 @@
+# 统一换行符策略
+#
+# 背景：Windows 上 core.autocrlf=true，工作区是 CRLF、仓库存 LF。
+# 对 shell 脚本来说，仓库里必须是 LF —— 否则在 Linux 上执行会报
+# `$'\r': command not found`。
+#
+# 规则：
+#   - *.sh / *.yaml / *.toml / *.env 等需要 Unix 换行的文件 → 仓库内强制 LF
+#   - *.md / *.html / *.yml 等文本 → 保留仓库内的 LF，检出时转 CRLF（Windows 友好）
+#   - 二进制文件（图片等）不做转换
+
+# ---- 必须在仓库内是 LF 的文件 ----
+*.sh    text eol=lf
+*.bash  text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.toml  text eol=lf
+*.env   text eol=lf
+*.env.example text eol=lf
+Dockerfile text eol=lf
+
+# ---- 文本文件：仓库内 LF，Windows 检出为 CRLF ----
+*.md    text eol=crlf
+*.html  text eol=crlf
+*.txt   text eol=crlf
+*.js    text eol=crlf
+*.css   text eol=crlf
+
+# ---- 二进制 ----
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary

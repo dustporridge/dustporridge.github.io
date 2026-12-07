@@ -1,4 +1,11 @@
-# 集群现状与规划
+---
+title: 集群现状与规划
+date: 2026-12-07 16:00:00
+permalink: /k8s/OVERVIEW/
+tags:
+  - Kubernetes
+  - 运维
+---
 
 > 本文件是集群的**架构总览与规划笔记**。
 > 敏感值（真实 IP、ACR 账号、域名）统一收敛到 `public.env` 与 `SECRETS.local.md`（均不进 git）。

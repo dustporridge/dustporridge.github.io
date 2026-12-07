@@ -64,3 +64,123 @@ collections:
       - { label: 标题, name: title, widget: string }
       - { label: 日期, name: date, widget: datetime, required: false }
       - { label: 正文, name: body, widget: markdown }
+
+  # ---------------------------------------------------------------------
+  # K8s 部署文档（source/k8s/public/*.md）
+  # 与真实部署目录 public/ 完全一致，下载即可用
+  # ---------------------------------------------------------------------
+  - name: k8s_docs
+    label: K8s 部署文档
+    icon: description
+    folder: source/k8s/public
+    create: true
+    delete: false
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [title]
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 发布日期, name: date, widget: datetime, required: false }
+      - { label: 固定链接, name: permalink, widget: string, required: false, hint: "如 /k8s/README/" }
+      - { label: 标签, name: tags, widget: list, required: false, default: [] }
+      - { label: 正文, name: body, widget: markdown }
+
+  # ---------------------------------------------------------------------
+  # K8s 部署脚本（.sh）
+  # 用 file collection 而非 entry collection：
+  #   entry collection 新建条目时文件名是随机 UUID，会破坏 deploy.sh 的路径引用。
+  #   file collection 路径固定，编辑器不会改文件名。
+  # ---------------------------------------------------------------------
+  - name: k8s_scripts
+    label: K8s 部署脚本
+    icon: terminal
+    editor:
+      preview: false
+    files:
+      - name: deploy
+        label: deploy.sh（部署）
+        file: source/k8s/public/deploy.sh
+        format: raw
+        fields:
+          - { label: 脚本内容, name: body, widget: code, output_code_only: true, default_language: bash, allow_language_selection: false }
+      - name: reset
+        label: reset.sh（重置）
+        file: source/k8s/public/reset.sh
+        format: raw
+        fields:
+          - { label: 脚本内容, name: body, widget: code, output_code_only: true, default_language: bash, allow_language_selection: false }
+
+  # ---------------------------------------------------------------------
+  # K8s 参数模板（public.env.example）—— 变量模板，注意不要写真实值
+  # ---------------------------------------------------------------------
+  - name: k8s_env
+    label: K8s 参数模板
+    icon: tune
+    editor:
+      preview: false
+    files:
+      - name: public_env_example
+        label: public.env.example
+        file: source/k8s/public/public.env.example
+        format: raw
+        fields:
+          - { label: 环境变量内容, name: body, widget: code, output_code_only: true, default_language: bash, allow_language_selection: false }
+
+  # ---------------------------------------------------------------------
+  # containerd 配置（.toml）—— 路径被 deploy.sh 硬编码引用，不可改名
+  # ---------------------------------------------------------------------
+  - name: k8s_containerd
+    label: containerd 配置
+    icon: dns
+    editor:
+      preview: false
+    files:
+      - name: config
+        label: config.toml（主配置）
+        file: source/k8s/containerd/config.toml
+        format: raw
+        fields:
+          - { label: TOML 内容, name: body, widget: code, output_code_only: true, default_language: toml, allow_language_selection: false }
+      - name: acr_auth
+        label: acr-auth.toml（ACR 认证）
+        file: source/k8s/containerd/acr-auth.toml
+        format: raw
+        fields:
+          - { label: TOML 内容, name: body, widget: code, output_code_only: true, default_language: toml, allow_language_selection: false }
+
+  # ---------------------------------------------------------------------
+  # kubeadm 配置（.yaml）—— 路径被 deploy.sh 硬编码引用，不可改名
+  # ---------------------------------------------------------------------
+  - name: k8s_kubeadm
+    label: kubeadm 配置
+    icon: settings
+    editor:
+      preview: false
+    files:
+      - name: kubeadm_config
+        label: kubeadm-config.yaml
+        file: source/k8s/kubernetes/kubeadm-config.yaml
+        format: raw
+        fields:
+          - { label: YAML 内容, name: body, widget: code, output_code_only: true, default_language: yaml, allow_language_selection: false }
+
+  # ---------------------------------------------------------------------
+  # K8s 资源清单（manifests/*.yaml）
+  # entry collection：允许新建 manifest（slug 可手动指定，见 slug.editable）
+  # ---------------------------------------------------------------------
+  - name: k8s_manifests
+    label: K8s 资源清单
+    icon: inventory_2
+    folder: source/k8s/manifests
+    create: true
+    delete: false
+    format: raw
+    extension: yaml
+    slug:
+      editable: true
+    editor:
+      preview: false
+    fields:
+      - { label: YAML 内容, name: body, widget: code, output_code_only: true, default_language: yaml, allow_language_selection: false }

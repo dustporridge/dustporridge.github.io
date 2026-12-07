@@ -89,8 +89,10 @@ k8s/
 │   ├── public.env.example      #   参数模板（脱敏版，进 git）
 │   ├── deploy.sh               #   一键部署
 │   ├── reset.sh                #   一键重置
-│   ├── BLOG.md                 #   本文件（博客正文源）
-│   └── render-blog.sh          #   生成博客用的脱敏副本
+│   ├── README.md               #   部署配置总览（参数化模板说明）
+│   ├── MANUAL.md               #   手动部署步骤（不走脚本也能照做）
+│   ├── WORKER.md               #   Worker 节点加入步骤
+│   └── OVERVIEW.md             #   集群现状与规划
 ├── kubernetes/
 │   └── kubeadm-config.yaml     # kubeadm init 配置
 ├── containerd/
@@ -103,6 +105,9 @@ k8s/
     ├── envoy-gateway.yaml       #   Envoy Gateway 控制器
     └── gateway.yaml             #   公网入口 Gateway
 ```
+
+> 💡 博客上的这个目录结构**与真实部署目录 `/home/project/k8s/` 完全一致**，
+> 整份下载解压后就能直接用，无需手工调整路径。
 
 ---
 
@@ -517,18 +522,34 @@ kubectl delete pod test
 
 ### 可直接下载
 
+全部文件都在 `/k8s/` 下，目录结构与真实部署目录一致：
+
 | 文件 | 说明 |
 |------|------|
-| [deploy.sh](/k8s/deploy.sh) | 一键部署脚本 |
-| [reset.sh](/k8s/reset.sh) | 一键重置脚本 |
-| [public.env.example](/k8s/public.env.example) | 参数模板（脱敏版） |
-| [containerd-config.toml](/k8s/config/containerd-config.toml) | containerd 完整配置 |
-| [acr-auth.toml](/k8s/config/acr-auth.toml) | ACR 认证模板 |
-| [kubeadm-config.yaml](/k8s/config/kubeadm-config.yaml) | kubeadm init 配置 |
+| [public/deploy.sh](/k8s/public/deploy.sh) | 一键部署脚本 |
+| [public/reset.sh](/k8s/public/reset.sh) | 一键重置脚本 |
+| [public/public.env.example](/k8s/public/public.env.example) | 参数模板（脱敏版） |
+| [containerd/config.toml](/k8s/containerd/config.toml) | containerd 完整配置 |
+| [containerd/acr-auth.toml](/k8s/containerd/acr-auth.toml) | ACR 认证模板 |
+| [kubernetes/kubeadm-config.yaml](/k8s/kubernetes/kubeadm-config.yaml) | kubeadm init 配置 |
+| [manifests/flannel-tailscale.yaml](/k8s/manifests/flannel-tailscale.yaml) | Flannel CNI |
+| [manifests/local-path-provisioner.yaml](/k8s/manifests/local-path-provisioner.yaml) | 节点本地盘 StorageClass |
+| [manifests/envoy-gateway.yaml](/k8s/manifests/envoy-gateway.yaml) | Envoy Gateway 控制器 |
+| [manifests/gateway.yaml](/k8s/manifests/gateway.yaml) | 公网入口 Gateway |
+| [manifests/envoy-gateway-crds.yaml](/k8s/manifests/envoy-gateway-crds.yaml) | Gateway API + Envoy Gateway CRD（上游原样，3.8 MB） |
+
+### 分册文档
+
+| 文档 | 说明 |
+|------|------|
+| [README.md](/k8s/README/) | 部署配置总览：目录结构、参数说明、快速开始 |
+| [MANUAL.md](/k8s/MANUAL/) | 手动部署步骤（不跑脚本，逐条执行） |
+| [WORKER.md](/k8s/WORKER/) | Worker 节点加入步骤 |
+| [OVERVIEW.md](/k8s/OVERVIEW/) | 集群现状、拓扑与规划笔记 |
 
 ### `containerd/config.toml`
 
-关键部分（完整文件见 [下载](/k8s/config/containerd-config.toml)）：
+关键部分（完整文件见 [下载](/k8s/containerd/config.toml)）：
 ```toml
 version = 3
 root = '/var/lib/containerd'
