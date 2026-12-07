@@ -7,6 +7,9 @@
 #
 # 若以后升级为 OAuth（Cloudflare Worker + GitHub App），在 backend 下补一行：
 #   base_url: https://sveltia-cms-auth.<你的子域>.workers.dev
+#
+# 注意：所有 folder 路径都相对仓库根目录。本站内容统一放在 docs/ 下，
+#       静态资源（脚本/配置）放在 docs/public/k8s/ 下，构建时原样输出。
 
 backend:
   name: github
@@ -15,7 +18,7 @@ backend:
   # base_url:  # ← OAuth 模式下填写
 
 # 上传的图片提交到仓库此目录，站点发布到 /images/uploads/
-media_folder: source/images/uploads
+media_folder: docs/public/images/uploads
 public_folder: /images/uploads
 
 # 草稿 → 编辑 → 发布 三段式，误改不会立即影响线上
@@ -32,47 +35,36 @@ slug:
   sanitize_replacement: "-"
 
 collections:
+  # ---------------------------------------------------------------------
+  # 博客文章（docs/blog/*.md）
+  # 路由由文件路径决定，新增文章无需修改任何配置
+  # ---------------------------------------------------------------------
   - name: posts
-    label: 文章
-    folder: source/_posts
+    label: 博客文章
+    icon: edit
+    folder: docs/blog
     create: true
     delete: false
     extension: md
     format: frontmatter
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    slug: "{{slug}}"
     summary: "{{title}} — {{date}}"
     sortable_fields: [date, title, slug]
     fields:
       - { label: 标题, name: title, widget: string }
-      - { label: 摘要, name: description, widget: text, required: false }
+      - { label: 摘要, name: description, widget: text, required: false, hint: "一句话描述，显示在列表页" }
       - { label: 发布日期, name: date, widget: datetime, date_format: "YYYY-MM-DD HH:mm:ss", time_format: "HH:mm:ss", format: "YYYY-MM-DD HH:mm:ss" }
-      - { label: 固定链接, name: permalink, widget: string, required: false, hint: "留空则用默认 /年/月/日/标题/；如需 /k8s/ 可手动填写" }
-      - { label: 封面图, name: cover, widget: image, required: false }
       - { label: 标签, name: tags, widget: list, required: false, default: [] }
-      - { label: 分类, name: categories, widget: list, required: false, default: [] }
-      - { label: 草稿, name: draft, widget: boolean, required: false, default: false }
-      - { label: 正文, name: body, widget: markdown }
-
-  - name: pages
-    label: 独立页面
-    folder: source
-    create: true
-    delete: false
-    extension: md
-    slug: "{{slug}}"
-    fields:
-      - { label: 标题, name: title, widget: string }
-      - { label: 日期, name: date, widget: datetime, required: false }
+      - { label: 封面图, name: cover, widget: image, required: false }
       - { label: 正文, name: body, widget: markdown }
 
   # ---------------------------------------------------------------------
-  # K8s 部署文档（source/k8s/public/*.md）
-  # 与真实部署目录 public/ 完全一致，下载即可用
+  # K8s 部署文档（docs/k8s/*.md）
   # ---------------------------------------------------------------------
   - name: k8s_docs
     label: K8s 部署文档
     icon: description
-    folder: source/k8s/public
+    folder: docs/k8s
     create: true
     delete: false
     extension: md
@@ -82,9 +74,26 @@ collections:
     sortable_fields: [title]
     fields:
       - { label: 标题, name: title, widget: string }
+      - { label: 摘要, name: description, widget: text, required: false }
       - { label: 发布日期, name: date, widget: datetime, required: false }
-      - { label: 固定链接, name: permalink, widget: string, required: false, hint: "如 /k8s/README/" }
       - { label: 标签, name: tags, widget: list, required: false, default: [] }
+      - { label: 正文, name: body, widget: markdown }
+
+  # ---------------------------------------------------------------------
+  # 独立页面（about.md / archives.md 等）
+  # ---------------------------------------------------------------------
+  - name: pages
+    label: 独立页面
+    icon: file
+    folder: docs
+    create: false
+    delete: false
+    extension: md
+    slug: "{{slug}}"
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 摘要, name: description, widget: text, required: false }
+      - { label: 发布日期, name: date, widget: datetime, required: false }
       - { label: 正文, name: body, widget: markdown }
 
   # ---------------------------------------------------------------------
@@ -101,13 +110,13 @@ collections:
     files:
       - name: deploy
         label: deploy.sh（部署）
-        file: source/k8s/public/deploy.sh
+        file: docs/public/k8s/public/deploy.sh
         format: raw
         fields:
           - { label: 脚本内容, name: body, widget: code, output_code_only: true, default_language: bash, allow_language_selection: false }
       - name: reset
         label: reset.sh（重置）
-        file: source/k8s/public/reset.sh
+        file: docs/public/k8s/public/reset.sh
         format: raw
         fields:
           - { label: 脚本内容, name: body, widget: code, output_code_only: true, default_language: bash, allow_language_selection: false }
@@ -123,7 +132,7 @@ collections:
     files:
       - name: public_env_example
         label: public.env.example
-        file: source/k8s/public/public.env.example
+        file: docs/public/k8s/public/public.env.example
         format: raw
         fields:
           - { label: 环境变量内容, name: body, widget: code, output_code_only: true, default_language: bash, allow_language_selection: false }
@@ -139,13 +148,13 @@ collections:
     files:
       - name: config
         label: config.toml（主配置）
-        file: source/k8s/containerd/config.toml
+        file: docs/public/k8s/containerd/config.toml
         format: raw
         fields:
           - { label: TOML 内容, name: body, widget: code, output_code_only: true, default_language: toml, allow_language_selection: false }
       - name: acr_auth
         label: acr-auth.toml（ACR 认证）
-        file: source/k8s/containerd/acr-auth.toml
+        file: docs/public/k8s/containerd/acr-auth.toml
         format: raw
         fields:
           - { label: TOML 内容, name: body, widget: code, output_code_only: true, default_language: toml, allow_language_selection: false }
@@ -161,7 +170,7 @@ collections:
     files:
       - name: kubeadm_config
         label: kubeadm-config.yaml
-        file: source/k8s/kubernetes/kubeadm-config.yaml
+        file: docs/public/k8s/kubernetes/kubeadm-config.yaml
         format: raw
         fields:
           - { label: YAML 内容, name: body, widget: code, output_code_only: true, default_language: yaml, allow_language_selection: false }
@@ -173,7 +182,7 @@ collections:
   - name: k8s_manifests
     label: K8s 资源清单
     icon: inventory_2
-    folder: source/k8s/manifests
+    folder: docs/public/k8s/manifests
     create: true
     delete: false
     format: raw

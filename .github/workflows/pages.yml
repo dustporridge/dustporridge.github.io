@@ -1,4 +1,4 @@
-name: Deploy Hexo Site to GitHub Pages
+name: Deploy VitePress Site to GitHub Pages
 
 on:
   push:
@@ -33,8 +33,11 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Build Hexo
-        run: npx hexo clean && npx hexo generate
+      - name: Generate Posts Index
+        run: npm run posts:index
+
+      - name: Build VitePress
+        run: npm run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -42,7 +45,7 @@ jobs:
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public
+          path: ./docs/.vitepress/dist
 
   deploy:
     needs: build

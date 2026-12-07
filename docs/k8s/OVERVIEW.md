@@ -1,7 +1,7 @@
 ---
 title: 集群现状与规划
+description: 三节点集群的角色分工、业务部署规划与后续演进方向。
 date: 2026-12-07 16:00:00
-permalink: /k8s/OVERVIEW/
 tags:
   - Kubernetes
   - 运维

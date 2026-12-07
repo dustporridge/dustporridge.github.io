@@ -1,17 +1,24 @@
 .DS_Store
 Thumbs.db
-db.json
 *.log
 node_modules/
-# Hexo 构建输出目录（只在仓库根目录，不影响 source/k8s/public/）
-/public/
-.deploy*/
-_multiconfig.yml
 
-# ⚠️ 安全保险：敏感文件绝不能进博客仓库
+# VitePress 构建输出与缓存
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Hexo 时代残留（如有）
+db.json
+_multiconfig.yml
+.deploy*/
+
+# 敏感文件绝不能进博客仓库
 # 真实值只应存在于本地 k8s 仓库的 public/public.env / public/SECRETS.local.md
-source/k8s/public/public.env
-source/k8s/public/SECRETS.local.md
-source/k8s/.rendered/
+docs/public/k8s/public/public.env
+docs/public/k8s/public/SECRETS.local.md
+docs/.rendered/
 *.env
 !*.env.example
+
+# 构建期自动生成的文章索引
+docs/blog/posts.data.json

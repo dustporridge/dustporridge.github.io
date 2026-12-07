@@ -1,7 +1,7 @@
 ---
 title: kubeadm 部署配置（参数化模板）
+description: 单节点/多节点 kubeadm 集群的参数化模板，支持 Tailscale 内网，可在新服务器上一键复用。
 date: 2026-12-07 16:00:00
-permalink: /k8s/README/
 tags:
   - Kubernetes
   - 运维

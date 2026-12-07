@@ -1,7 +1,7 @@
----
+﻿---
 title: 三节点 K8s 集群：kubeadm + Tailscale + 阿里云 ACR
+description: 用 kubeadm 搭建三节点 K8s 集群的完整方案，全部配置参数化，敏感值统一收敛在 public.env。
 date: 2026-12-07 16:30:00
-permalink: /k8s/
 tags:
   - Kubernetes
   - 运维
@@ -542,10 +542,10 @@ kubectl delete pod test
 
 | 文档 | 说明 |
 |------|------|
-| [README.md](/k8s/README/) | 部署配置总览：目录结构、参数说明、快速开始 |
-| [MANUAL.md](/k8s/MANUAL/) | 手动部署步骤（不跑脚本，逐条执行） |
-| [WORKER.md](/k8s/WORKER/) | Worker 节点加入步骤 |
-| [OVERVIEW.md](/k8s/OVERVIEW/) | 集群现状、拓扑与规划笔记 |
+| [README.md](config) | 部署配置总览：目录结构、参数说明、快速开始 |
+| [MANUAL.md](MANUAL) | 手动部署步骤（不跑脚本，逐条执行） |
+| [WORKER.md](WORKER) | Worker 节点加入步骤 |
+| [OVERVIEW.md](OVERVIEW) | 集群现状、拓扑与规划笔记 |
 
 ### `containerd/config.toml`
 

@@ -1,7 +1,7 @@
 ---
 title: 手动部署步骤
+description: 不走脚本也能照做的 kubeadm 手动部署流程，每一步都附有具体命令与验证方法。
 date: 2026-12-07 16:00:00
-permalink: /k8s/MANUAL/
 tags:
   - Kubernetes
   - 运维
