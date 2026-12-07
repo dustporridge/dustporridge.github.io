@@ -1,0 +1,66 @@
+# Sveltia CMS 内容模型配置
+# 文档：https://sveltiacms.app/docs/
+#
+# 登录方式（PAT，无需 OAuth）：
+#   GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)
+#   勾选 public_repo，生成后在 /admin/ 登录页选择 "Sign In with Token" 粘贴。
+#
+# 若以后升级为 OAuth（Cloudflare Worker + GitHub App），在 backend 下补一行：
+#   base_url: https://sveltia-cms-auth.<你的子域>.workers.dev
+
+backend:
+  name: github
+  repo: dustporridge/dustporridge.github.io
+  branch: main
+  # base_url:  # ← OAuth 模式下填写
+
+# 上传的图片提交到仓库此目录，站点发布到 /images/uploads/
+media_folder: source/images/uploads
+public_folder: /images/uploads
+
+# 草稿 → 编辑 → 发布 三段式，误改不会立即影响线上
+publish_mode: editorial_workflow
+
+site_url: https://dustporridge.github.io
+display_url: https://dustporridge.github.io
+
+locale: zh_Hans
+
+slug:
+  encoding: unicode
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: posts
+    label: 文章
+    folder: source/_posts
+    create: true
+    delete: false
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title, slug]
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 摘要, name: description, widget: text, required: false }
+      - { label: 发布日期, name: date, widget: datetime, date_format: "YYYY-MM-DD HH:mm:ss", time_format: "HH:mm:ss", format: "YYYY-MM-DD HH:mm:ss" }
+      - { label: 固定链接, name: permalink, widget: string, required: false, hint: "留空则用默认 /年/月/日/标题/；如需 /k8s/ 可手动填写" }
+      - { label: 封面图, name: cover, widget: image, required: false }
+      - { label: 标签, name: tags, widget: list, required: false, default: [] }
+      - { label: 分类, name: categories, widget: list, required: false, default: [] }
+      - { label: 草稿, name: draft, widget: boolean, required: false, default: false }
+      - { label: 正文, name: body, widget: markdown }
+
+  - name: pages
+    label: 独立页面
+    folder: source
+    create: true
+    delete: false
+    extension: md
+    slug: "{{slug}}"
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 日期, name: date, widget: datetime, required: false }
+      - { label: 正文, name: body, widget: markdown }

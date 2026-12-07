@@ -6,3 +6,10 @@ node_modules/
 public/
 .deploy*/
 _multiconfig.yml
+
+# ⚠️ 安全保险：敏感文件绝不能进博客仓库
+# 真实值只应存在于 k8s 仓库本地的 public.env / SECRETS.local.md
+source/k8s/public.env
+source/k8s/SECRETS.local.md
+*.env
+!*.env.example

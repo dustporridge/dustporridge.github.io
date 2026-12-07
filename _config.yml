@@ -33,6 +33,16 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  # k8s 目录下的配置/脚本文件原样输出，不经过渲染
+  # （kubeadm-config.yaml 含多个 YAML 文档，渲染器无法解析）
+  - 'k8s/**/*.yaml'
+  - 'k8s/**/*.yml'
+  - 'k8s/**/*.toml'
+  - 'k8s/**/*.sh'
+  - 'k8s/**/*.env'
+  - 'k8s/**/*.txt'
+  # Sveltia CMS 后台，原样输出到 /admin/
+  - 'admin/**'
 
 # Writing
 new_post_name: :title.md # File name of new posts
@@ -68,6 +78,17 @@ index_generator:
   per_page: 10
   order_by: -date
 
+# 标签聚合页（enable_index_page 为 true 即生成 tags/index.html）
+tag_generator:
+  enable_index_page: true
+  per_page: 10
+  order_by: -date
+
+# 分类：hexo-generator-category 不支持聚合页，改由 source/categories/index.md 提供
+category_generator:
+  per_page: 10
+  order_by: -date
+
 # Category & Tag
 default_category: uncategorized
 category_map:
@@ -100,7 +121,7 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: landscape
+theme: butterfly
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment

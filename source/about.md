@@ -1,5 +1,6 @@
 ---
 title: 关于
+permalink: /about/
 date: 2026-12-07 15:30:00
 ---
 
