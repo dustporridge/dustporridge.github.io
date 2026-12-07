@@ -26,9 +26,7 @@ export default defineConfig({
 
   markdown: {
     lineNumbers: true,
-    theme: { light: 'github-light', dark: 'github-dark' },
-    // 代码块默认折叠外链
-    codeTransformers: []
+    theme: { light: 'github-light', dark: 'github-dark' }
   },
 
   themeConfig: {
@@ -89,20 +87,21 @@ export default defineConfig({
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/dustporridge' },
-      { icon: 'mail', link: 'mailto:dustporridge@users.noreply.github.com' }
+      // simple-icons 里没有通用的 mail 图标，maildotcom 是其中最接近的信封图标
+      { icon: 'maildotcom', link: 'mailto:dustporridge@users.noreply.github.com' }
     ],
-
     footer: {
       message: '基于 VitePress + GitHub Pages 构建',
       copyright: 'Copyright © 2026 DustP'
     },
 
     docFooter: { prev: '上一篇', next: '下一篇' },
-    outlineTitle: '本页目录',
     darkModeSwitchLabel: '主题',
     lightModeSwitchTitle: '切换到浅色模式',
     darkModeSwitchTitle: '切换到深色模式',
     sidebarMenuLabel: '菜单',
+    mobileMenuLabel: '菜单',
+    navMenuLabel: '导航',
     returnToTopLabel: '回到顶部',
     langMenuLabel: '切换语言'
   }
