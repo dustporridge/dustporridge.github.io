@@ -7,7 +7,7 @@ excerpt: false
 ---
 
 <script setup>
-import posts from './blog/posts.data.json'
+import posts from '../blog/posts.data.json'
 
 const grouped = posts.reduce((acc, post) => {
   const year = post.date ? post.date.slice(0, 4) : '未标注'

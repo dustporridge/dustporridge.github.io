@@ -9,9 +9,11 @@
     "normalize:eol": "node scripts/normalize-eol.mjs",
     "predev": "npm run posts:index && npm run normalize:eol",
     "dev": "vitepress dev docs",
-    "prebuild": "npm run posts:index && npm run normalize:eol",
+    "prebuild": "npm run strip:bom && npm run posts:index && npm run normalize:eol",
     "build": "vitepress build docs",
+    "postbuild": "node scripts/check-links.mjs",
     "preview": "vitepress preview docs",
+    "strip:bom": "node scripts/strip-bom.mjs",
     "clean": "node scripts/clean.mjs"
   },
   "devDependencies": {

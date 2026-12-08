@@ -1,4 +1,4 @@
-﻿---
+---
 title: 三节点 K8s 集群：kubeadm + Tailscale + 阿里云 ACR
 description: 用 kubeadm 搭建三节点 K8s 集群的完整方案，全部配置参数化，敏感值统一收敛在 public.env。
 date: 2026-12-07 16:30:00

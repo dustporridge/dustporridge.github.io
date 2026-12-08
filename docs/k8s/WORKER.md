@@ -1,4 +1,4 @@
-﻿---
+---
 title: Worker 节点加入步骤
 description: 新节点加入已有 K8s 集群的完整流程，包含 kubeadm token 生成、join 执行与 flannel 自动跟进。
 date: 2026-12-07 16:00:00

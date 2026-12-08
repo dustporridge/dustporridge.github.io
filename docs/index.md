@@ -26,8 +26,8 @@ features:
     linkText: 查看部署文档 →
   - title: 一键部署脚本
     details: deploy.sh 一键完成 containerd 配置、kubeadm init、Flannel CNI 与 Envoy Gateway 部署。
-    link: /k8s/README/
-    linkText: 下载脚本 →
+    link: /k8s/config
+    linkText: 查看参数化模板 →
   - title: 踩坑与实践
     details: 真实部署过程中的问题排查与解决方案记录，避免重复踩坑。
     link: /blog/
