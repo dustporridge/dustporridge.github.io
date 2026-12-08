@@ -18,11 +18,14 @@ tags:
 ## 常用命令
 
 ```bash
-npm run docs:dev      # 本地预览 (http://localhost:5173)
-npm run docs:build    # 生成静态文件到 docs/.vitepress/dist
-npm run docs:preview  # 预览构建产物
-npm run docs:clean    # 清理缓存
+npm run dev      # 本地预览 (http://localhost:5173)
+npm run build    # 生成静态文件到 docs/.vitepress/dist
+npm run preview  # 预览构建产物
+npm run clean    # 清理缓存
 ```
+
+> `npm run dev` / `build` 会先自动执行 `posts:index`（重建文章索引）和
+> `normalize:eol`（统一 LF 换行），无需手动跑。
 
 ## 写新文章
 

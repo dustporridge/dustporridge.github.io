@@ -50,6 +50,17 @@ collections:
     slug: "{{slug}}"
     summary: "{{title}} — {{date}}"
     sortable_fields: [date, title, slug]
+    # docs/blog/index.md 是「博客列表页」本身（含 Vue 模板），不是一篇文章。
+    # 用 index_file 把它标记为索引文件：仍可在 CMS 里编辑，但不会作为普通条目计数。
+    index_file:
+      name: index
+      extension: md
+      label: 博客列表页
+      icon: home
+      fields:
+        - { label: 标题, name: title, widget: string }
+        - { label: 摘要, name: description, widget: text, required: false }
+        - { label: 正文, name: body, widget: markdown }
     fields:
       - { label: 标题, name: title, widget: string }
       - { label: 摘要, name: description, widget: text, required: false, hint: "一句话描述，显示在列表页" }
@@ -72,6 +83,16 @@ collections:
     slug: "{{slug}}"
     summary: "{{title}}"
     sortable_fields: [title]
+    # docs/k8s/index.md 是「部署总览」页本身，不是独立文档。
+    index_file:
+      name: index
+      extension: md
+      label: 部署总览页
+      icon: home
+      fields:
+        - { label: 标题, name: title, widget: string }
+        - { label: 摘要, name: description, widget: text, required: false }
+        - { label: 正文, name: body, widget: markdown }
     fields:
       - { label: 标题, name: title, widget: string }
       - { label: 摘要, name: description, widget: text, required: false }
@@ -90,6 +111,16 @@ collections:
     delete: false
     extension: md
     slug: "{{slug}}"
+    # docs/index.md 是首页（layout: home），不是普通页面。
+    index_file:
+      name: index
+      extension: md
+      label: 首页
+      icon: home
+      fields:
+        - { label: 标题, name: title, widget: string }
+        - { label: 摘要, name: description, widget: text, required: false }
+        - { label: 正文, name: body, widget: markdown }
     fields:
       - { label: 标题, name: title, widget: string }
       - { label: 摘要, name: description, widget: text, required: false }
