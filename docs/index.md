@@ -1,35 +1,36 @@
 ---
 layout: home
-title: DustP 的博客
-titleTemplate: 记录技术、踩坑与思考
+title: Codial
+titleTemplate: 代码架构拓扑理解与 Spec 驱动研发平台
 hero:
-  name: DustP
-  text: 记录技术、踩坑与思考
-  tagline: Kubernetes 运维 · 容器化 · 踩坑记录
+  name: Codial
+  text: 看清代码架构，驱动 Agent 精准研发
+  tagline: 多工程静态拓扑分析 · 跨工程业务域工作台 · ACP Agent 与 Spec 驱动闭环
   image:
     src: /logo.svg
-    alt: DustP
+    alt: Codial
   actions:
     - theme: brand
-      text: 浏览 K8s 文档
-      link: /k8s/
+      text: 快速开始
+      link: /guide/
     - theme: alt
-      text: 阅读博客
-      link: /blog/
+      text: GitHub 仓库
+      link: https://github.com/dustporridge/codial
     - theme: alt
-      text: 关于我
-      link: /about/
+      text: 作者博客
+      link: https://dustporridge.github.io/blog/
+      target: _self
 features:
-  - title: 三节点 K8s 集群
-    details: kubeadm + Tailscale + 阿里云 ACR 的完整部署方案，参数化脚本与脱敏配置全部开源。
-    link: /k8s/
-    linkText: 查看部署文档 →
-  - title: 一键部署脚本
-    details: deploy.sh 一键完成 containerd 配置、kubeadm init、Flannel CNI 与 Envoy Gateway 部署。
-    link: /k8s/config
-    linkText: 查看参数化模板 →
-  - title: 踩坑与实践
-    details: 真实部署过程中的问题排查与解决方案记录，避免重复踩坑。
-    link: /blog/
-    linkText: 浏览文章 →
+  - title: 五层代码拓扑与六槽位画布
+    details: 静态解析多语言工程源码，自动识别入口、核心、出口、数据体与支撑层，以标准 UML 关系与精简/标准/完整三档视图呈现。
+  - title: 跨工程工作台与业务域归类
+    details: 将前后端、微服务与数据工程按业务域聚合，自动拓扑排序泳道与跨工程契约连线，全局掌握系统边界。
+  - title: 原生 ACP Agent 深度接入
+    details: 统一接入 Claude Code、Codex、Gemini CLI、Antigravity 等 ACP Agent，按任务注入精简 MCP 上下文，减少盲搜源码消耗。
+  - title: 业务域 Spec 驱动研发
+    details: 以业务域为驱动对象、业务模块为开发单位，通过四层活文档与底部 Spec/Dev 面板追踪需求、任务进度与验收归档。
+  - title: Rust + GPUI 原生桌面端
+    details: 极速原生渲染、三栏 + 底部面板 IDE 布局、1.5 秒增量源码监听同步，让架构视图始终与代码现实一致。
+  - title: 本地优先与渐进式智能
+    details: 全本地运行与 SQLite 增量缓存，静态事实分析与专家模型/Agent 复核协同，兼顾速度、隐私与分类精度。
 ---

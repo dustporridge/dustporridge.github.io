@@ -1,4 +1,4 @@
-name: Deploy VitePress Site to GitHub Pages
+name: Deploy Codial Site to GitHub Pages
 
 on:
   push:
@@ -32,9 +32,6 @@ jobs:
 
       - name: Install Dependencies
         run: npm ci
-
-      - name: Generate Posts Index
-        run: npm run posts:index
 
       - name: Build VitePress
         run: npm run build
