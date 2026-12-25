@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Codial">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1226"/>
+      <stop offset=".55" stop-color="#12245c"/>
+      <stop offset="1" stop-color="#3b1470"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset=".55" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1030" cy="90" r="250" fill="#2563eb" opacity=".22"/>
+  <circle cx="1110" cy="560" r="280" fill="#7c3aed" opacity=".2"/>
+  <g transform="translate(92 86)">
+    <rect width="92" height="92" rx="24" fill="url(#brand)"/>
+    <path d="M66 29A25 25 0 1 0 66 63" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="66" cy="29" r="6" fill="#fff"/><circle cx="66" cy="63" r="6" fill="#fff"/><circle cx="46" cy="46" r="5" fill="#fff"/>
+  </g>
+  <text x="92" y="292" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="92" font-weight="800" letter-spacing="-3">Codial</text>
+  <text x="96" y="372" fill="#dbeafe" font-family="Inter, system-ui, sans-serif" font-size="42" font-weight="700">一个按钮，牵动几个工程？</text>
+  <text x="96" y="442" fill="#a5b4fc" font-family="Inter, system-ui, sans-serif" font-size="27">看清功能经过的代码 · Spec 可检查、可验收</text>
+  <g font-family="Inter, system-ui, sans-serif" font-size="21" font-weight="700">
+    <rect x="96" y="500" width="150" height="48" rx="24" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".22"/>
+    <text x="171" y="531" text-anchor="middle" fill="#eff6ff">Rust + GPUI</text>
+    <rect x="266" y="500" width="150" height="48" rx="24" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".22"/>
+    <text x="341" y="531" text-anchor="middle" fill="#eff6ff">本地优先</text>
+    <rect x="436" y="500" width="150" height="48" rx="24" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".22"/>
+    <text x="511" y="531" text-anchor="middle" fill="#eff6ff">MIT 开源</text>
+  </g>
+</svg>
